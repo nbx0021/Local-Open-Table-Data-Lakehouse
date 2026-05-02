@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Core user dimension enriched with order aggregates"
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null

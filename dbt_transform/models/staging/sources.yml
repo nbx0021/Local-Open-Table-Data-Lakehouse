@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: silver_layer
+    schema: main
+    tables:
+      - name: stg_orders
+        description: "Raw orders in Delta format"
+        meta:
+          external_location: "lakehouse-delta/silver/orders"
+      - name: stg_users
+        description: "Raw users in Delta format"
+        meta:
+          external_location: "lakehouse-delta/silver/users"
+      - name: stg_clickstream
+        description: "Raw clickstream in Delta format"
+        meta:
+          external_location: "lakehouse-delta/silver/clickstream"

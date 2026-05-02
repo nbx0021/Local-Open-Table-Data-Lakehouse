@@ -1,0 +1,12 @@
+.venv
+.github
+lakehouse-raw
+lakehouse-delta
+lakehouse.db
+lakehouse.db.wal
+dbt_transform/target
+__pycache__
+*.pyc
+logs
+*.log
+*.txt

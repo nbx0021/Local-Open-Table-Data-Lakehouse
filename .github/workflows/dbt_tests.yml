@@ -1,0 +1,33 @@
+name: dbt compile and test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+        
+    - name: Install dependencies
+      run: |
+        pip install uv
+        uv pip install -e "."
+        
+    - name: dbt deps
+      run: |
+        cd dbt_transform
+        dbt deps
+        
+    - name: dbt compile
+      run: |
+        cd dbt_transform
+        dbt compile
