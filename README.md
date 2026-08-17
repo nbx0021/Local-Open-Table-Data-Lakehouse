@@ -35,7 +35,6 @@
 - [Testing & Data Quality](#-testing--data-quality)
 - [CI/CD Pipeline](#-cicd-pipeline)
 - [Cleanup](#-cleanup)
-- [FAQ & Troubleshooting](#-faq--troubleshooting)
 
 ---
 
@@ -506,29 +505,6 @@ make down
 make clean
 ```
 
----
-
-## ❓ FAQ & Troubleshooting
-
-**Q: Metabase shows "Cannot open database in read-only mode"**
-> The container cannot find the `lakehouse.db` file. Run `make transform` first to generate it, then restart Metabase: `docker compose restart metabase`.
-
-**Q: `dbt run` fails with "Invalid table location" / "Path does not exist"**
-> The Delta Lake silver tables haven't been created yet. Run `make ingest` before `make transform`.
-
-**Q: Docker containers fail to start with "mkdir: file exists"**
-> This is a Docker Desktop for Windows WSL2 bug. Fix it by running `wsl --shutdown` in PowerShell, then restarting Docker Desktop and running `docker compose up -d`.
-
-**Q: PySpark fails with "Java not found"**
-> Install Java 11+ and ensure `JAVA_HOME` is set correctly. Run `java -version` to verify.
-
-**Q: MinIO shows unexpected buckets/folders**
-> MinIO displays all directories at its data root as "buckets". The folders `dbt_transform`, `docker`, etc. are expected — they are your project directories. Use `lakehouse-raw` and `lakehouse-delta` for your data.
-
-**Q: How do I re-run the pipeline with fresh data?**
-> Run `make clean` to delete all generated data, then `make all` to regenerate everything from scratch.
-
----
 
 ## 📄 License
 
